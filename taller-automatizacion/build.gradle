@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.calidad.udea'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityVersion = "4.1.10"
+    junitVersion = "4.13.2"
+}
+
+dependencies {
+    // JUnit
+    testImplementation "junit:junit:${junitVersion}"
+
+    // Serenity core + JUnit
+    testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-junit:${serenityVersion}"
+
+    // Screenplay
+    testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+
+    // Serenity + Cucumber
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+
+    // Cucumber JVM
+    testImplementation "io.cucumber:cucumber-java:7.15.0"
+    testImplementation "io.cucumber:cucumber-junit:7.15.0"
+
+    // Selenium
+    testImplementation "org.seleniumhq.selenium:selenium-java:4.8.3"
+
+    // WebDriverManager
+    testImplementation "io.github.bonigarcia:webdrivermanager:5.8.0"
+}
+
+test {
+    useJUnit()
+    systemProperty "webdriver.driver", "firefox"
+}

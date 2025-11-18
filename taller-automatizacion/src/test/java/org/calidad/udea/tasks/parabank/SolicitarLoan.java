@@ -12,6 +12,7 @@ public class SolicitarLoan {
 
     public static Performable ahora() {
         return Task.where("{0} solicita un loan",
+                IrAPaginaLoan.ahora(),
                 Enter.theValue(String.valueOf(ParabankContext.loanAmount)).into(LoanPage.LOAN_AMOUNT),
                 Enter.theValue("100").into(LoanPage.DOWN_PAYMENT),
                 SelectFromOptions.byIndex(0).from(LoanPage.FROM_ACCOUNT),

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="Flujo completo de compra en SauceDemo" skipped="0" tests="1" time="4.69" timestamp="2025-11-17 05:28:59"><testcase name="Proceso completo de compra validando productos, precios y confirmacion"><failure message="&#10;Expected: is &lt;2&gt;&#10;     but: was &lt;1&gt;" type="java.lang.AssertionError">
-Expected: is &lt;2&gt;
-     but: was &lt;1&gt;</failure><system-err>
-Expected: is &lt;2&gt;
-     but: was &lt;1&gt;&#13;
-org.calidad.udea.tests.saucedemo.FlujoCompraSteps.elIndicadorDelCarritoDebeMostrar(FlujoCompraSteps.java:44)&#13;
-✽.el indicador del carrito debe mostrar "2"(file:///C:/Users/Manuel/OneDrive/Desktop/test-automatization/taller-automatizacion/src/test/resources/features/flujo_compra.feature:8)&#13;
-</system-err></testcase></testsuite>

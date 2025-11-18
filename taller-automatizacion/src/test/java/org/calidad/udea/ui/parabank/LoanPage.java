@@ -4,6 +4,8 @@ import net.serenitybdd.screenplay.targets.Target;
 import org.openqa.selenium.By;
 
 public class LoanPage {
+    public static final Target REQUEST_LOAN_LINK = Target.the("request loan link")
+            .located(By.linkText("Request Loan"));
 
     public static final Target LOAN_AMOUNT = Target.the("loan amount")
             .located(By.id("amount"));

@@ -12,6 +12,7 @@ public class TransferirFondos {
 
     public static Performable mitadDelLoan() {
         return Task.where("{0} transfiere la mitad del loan",
+                IrATransferPage.ahora(),
                 Enter.theValue(String.valueOf(ParabankContext.transferAmount)).into(TransferPage.AMOUNT),
                 SelectFromOptions.byVisibleText(ParabankContext.checkingAccount).from(TransferPage.FROM_ACCOUNT),
                 SelectFromOptions.byVisibleText(ParabankContext.savingsAccount).from(TransferPage.TO_ACCOUNT),

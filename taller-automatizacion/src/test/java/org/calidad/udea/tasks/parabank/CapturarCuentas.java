@@ -31,15 +31,21 @@ public class CapturarCuentas {
                     List<String> cuentas =
                             links.stream().map(WebElementFacade::getText).collect(Collectors.toList());
 
-                    if (cuentas.size() < 2) {
-                        throw new IllegalStateException("No se encontraron al menos 2 cuentas. Lista actual: " + cuentas);
+                    if (cuentas.size() < 1) {
+                        throw new IllegalStateException("No se encontró ninguna cuenta. Lista actual: " + cuentas);
                     }
 
                     ParabankContext.checkingAccount = cuentas.get(0).trim();
-                    ParabankContext.savingsAccount = cuentas.get(1).trim();
+
+                    if (cuentas.size() >= 2) {
+                        ParabankContext.savingsAccount = cuentas.get(1).trim();
+                    } else {
+                        System.out.println("Solo se encontró 1 cuenta. Se creará la segunda más adelante.");
+                    }
 
                     System.out.println("CHECKING: " + ParabankContext.checkingAccount);
                     System.out.println("SAVINGS: " + ParabankContext.savingsAccount);
+
                 }
         );
     }

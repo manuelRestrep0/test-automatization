@@ -7,7 +7,7 @@ public class TransaccionVisible implements Question<Boolean> {
 
     @Override
     public Boolean answeredBy(Actor actor) {
-        return AccountActivityPage.DEBIT_TRANSACTION.resolveFor(actor).isVisible();
+        return AccountActivityPage.ANY_DEBIT_TRANSACTION.resolveFor(actor).isVisible();
     }
 
     public static TransaccionVisible enLaCuenta() {

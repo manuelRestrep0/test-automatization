@@ -6,6 +6,7 @@ import net.serenitybdd.annotations.Managed;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 
+import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 
@@ -29,8 +30,9 @@ public class FlujoParabankSteps {
     @Dado("que el usuario se registra en Parabank")
     public void registro() {
         usuario.attemptsTo(
+                AbrirPagina.abrir(),
+                IrAPaginaDeRegistro.ahora(),
                 RegistrarUsuario.nuevo(),
-                Loguearse.conUsuarioRegistrado(),
                 IrASeccionCuentas.ahora(),
                 CapturarCuentas.ahora()
         );
@@ -39,6 +41,7 @@ public class FlujoParabankSteps {
     @Cuando("solicita un loan exitosamente")
     public void solicitaLoan() {
         usuario.attemptsTo(
+                IrAPaginaLoan.ahora(),
                 SolicitarLoan.ahora(),
                 IrASeccionCuentas.ahora(),
                 CapturarCuentas.ahora()
@@ -48,6 +51,7 @@ public class FlujoParabankSteps {
     @Cuando("transfiere la mitad del valor del loan a otra cuenta")
     public void transferencia() {
         usuario.attemptsTo(
+                IrATransferPage.ahora(),
                 TransferirFondos.mitadDelLoan()
         );
     }

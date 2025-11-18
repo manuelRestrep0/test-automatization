@@ -4,6 +4,8 @@ import net.serenitybdd.screenplay.targets.Target;
 import org.openqa.selenium.By;
 
 public class TransferPage {
+    public static final Target TRANSFER_FUNDS_LINK = Target.the("Transfer Funds link")
+            .located(By.linkText("Transfer Funds"));
 
     public static final Target AMOUNT = Target.the("amount")
             .located(By.id("amount"));
